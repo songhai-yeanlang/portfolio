@@ -133,7 +133,7 @@ export const portfolioData: PortfolioProfile = {
         { name: 'Node.js', icon: 'nodejs' },
         { name: 'ExpressJS', icon: 'expressjs' },
         { name: 'MySQL', icon: 'mysql' },
-        { name: 'PostgreSQL', icon: 'postgresql' },
+       
       ],
     },
     {
