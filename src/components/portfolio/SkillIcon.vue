@@ -1,11 +1,3 @@
-<script setup lang="ts">
-import type { SkillIconName } from '@/stores/portfolioData'
-
-defineProps<{
-  name: SkillIconName
-}>()
-</script>
-
 <template>
   <!-- HTML5 -->
   <svg
@@ -281,3 +273,11 @@ defineProps<{
     <path d="M12 4 21 19.5H3L12 4Z" />
   </svg>
 </template>
+
+<script setup lang="ts">
+import type { SkillIconName } from '@/stores/portfolioData'
+
+defineProps<{
+  name: SkillIconName
+}>()
+</script>

@@ -1,28 +1,3 @@
-<script setup lang="ts">
-import { ref, watch } from 'vue'
-
-const props = withDefaults(
-  defineProps<{
-    image?: string
-    title: string
-    aspectClass?: string
-  }>(),
-  {
-    image: undefined,
-    aspectClass: 'aspect-[16/10]',
-  },
-)
-
-const hasError = ref(false)
-
-watch(
-  () => props.image,
-  () => {
-    hasError.value = false
-  },
-)
-</script>
-
 <template>
   <div
     class="relative w-full overflow-hidden rounded-md border border-zinc-200/90 bg-zinc-100 dark:border-zinc-800 dark:bg-carbon-window"
@@ -63,3 +38,28 @@ watch(
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+
+const props = withDefaults(
+  defineProps<{
+    image?: string
+    title: string
+    aspectClass?: string
+  }>(),
+  {
+    image: undefined,
+    aspectClass: 'aspect-[16/10]',
+  },
+)
+
+const hasError = ref(false)
+
+watch(
+  () => props.image,
+  () => {
+    hasError.value = false
+  },
+)
+</script>

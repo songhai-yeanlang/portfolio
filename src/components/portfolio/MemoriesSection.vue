@@ -1,68 +1,3 @@
-<script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import type { MemoryItem } from '@/stores/portfolioData'
-import BaseButton from '@/components/base/baseButton.vue'
-
-const props = withDefaults(
-  defineProps<{
-    memories: MemoryItem[]
-    initialLimit?: number
-  }>(),
-  {
-    initialLimit: 6,
-  },
-)
-
-const showAll = ref(false)
-const lightboxIndex = ref<number | null>(null)
-
-const visibleMemories = computed(() =>
-  showAll.value ? props.memories : props.memories.slice(0, props.initialLimit),
-)
-
-const activeMemory = computed(() => {
-  if (lightboxIndex.value === null) return null
-  return props.memories[lightboxIndex.value] ?? null
-})
-
-function openMemory(idx: number) {
-  const item = props.memories[idx]
-  if (!item?.image) return
-  lightboxIndex.value = idx
-}
-
-function closeLightbox() {
-  lightboxIndex.value = null
-}
-
-function stepLightbox(delta: 1 | -1) {
-  if (lightboxIndex.value === null || props.memories.length === 0) return
-  const total = props.memories.length
-  for (let i = 1; i <= total; i++) {
-    const candidate = (lightboxIndex.value + delta * i + total) % total
-    if (props.memories[candidate]?.image) {
-      lightboxIndex.value = candidate
-      return
-    }
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (lightboxIndex.value === null) return
-  if (event.key === 'Escape') closeLightbox()
-  else if (event.key === 'ArrowRight') stepLightbox(1)
-  else if (event.key === 'ArrowLeft') stepLightbox(-1)
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', onKeydown)
-})
-</script>
-
 <template>
   <div v-if="memories.length > 0">
     <!-- Central 1px Vertical Connector Stem from EDUCATION -->
@@ -240,3 +175,68 @@ onUnmounted(() => {
     </Teleport>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import type { MemoryItem } from '@/stores/portfolioData'
+import BaseButton from '@/components/base/baseButton.vue'
+
+const props = withDefaults(
+  defineProps<{
+    memories: MemoryItem[]
+    initialLimit?: number
+  }>(),
+  {
+    initialLimit: 6,
+  },
+)
+
+const showAll = ref(false)
+const lightboxIndex = ref<number | null>(null)
+
+const visibleMemories = computed(() =>
+  showAll.value ? props.memories : props.memories.slice(0, props.initialLimit),
+)
+
+const activeMemory = computed(() => {
+  if (lightboxIndex.value === null) return null
+  return props.memories[lightboxIndex.value] ?? null
+})
+
+function openMemory(idx: number) {
+  const item = props.memories[idx]
+  if (!item?.image) return
+  lightboxIndex.value = idx
+}
+
+function closeLightbox() {
+  lightboxIndex.value = null
+}
+
+function stepLightbox(delta: 1 | -1) {
+  if (lightboxIndex.value === null || props.memories.length === 0) return
+  const total = props.memories.length
+  for (let i = 1; i <= total; i++) {
+    const candidate = (lightboxIndex.value + delta * i + total) % total
+    if (props.memories[candidate]?.image) {
+      lightboxIndex.value = candidate
+      return
+    }
+  }
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (lightboxIndex.value === null) return
+  if (event.key === 'Escape') closeLightbox()
+  else if (event.key === 'ArrowRight') stepLightbox(1)
+  else if (event.key === 'ArrowLeft') stepLightbox(-1)
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+})
+</script>

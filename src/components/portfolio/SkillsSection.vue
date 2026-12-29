@@ -1,12 +1,3 @@
-<script setup lang="ts">
-import type { SkillGroup } from '@/stores/portfolioData'
-import SkillIcon from './SkillIcon.vue'
-
-defineProps<{
-  skillGroups: SkillGroup[]
-}>()
-</script>
-
 <template>
   <div>
     <section
@@ -59,3 +50,12 @@ defineProps<{
     />
   </div>
 </template>
+
+<script setup lang="ts">
+import type { SkillGroup } from '@/stores/portfolioData'
+import SkillIcon from './SkillIcon.vue'
+
+defineProps<{
+  skillGroups: SkillGroup[]
+}>()
+</script>

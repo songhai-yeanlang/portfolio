@@ -1,27 +1,3 @@
-<script setup lang="ts">
-import { computed } from 'vue'
-
-const props = defineProps<{
-  fullName: string
-  bio: string
-  avatarUrl?: string
-}>()
-
-const bioParts = computed(() => {
-  const name = props.fullName.trim()
-  if (!name || !props.bio.includes(name)) {
-    return [{ text: props.bio, isName: false }]
-  }
-
-  const index = props.bio.indexOf(name)
-  return [
-    { text: props.bio.slice(0, index), isName: false },
-    { text: name, isName: true },
-    { text: props.bio.slice(index + name.length), isName: false },
-  ]
-})
-</script>
-
 <template>
   <section
     aria-label="Introduction"
@@ -55,3 +31,27 @@ const bioParts = computed(() => {
     </p>
   </section>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+
+const props = defineProps<{
+  fullName: string
+  bio: string
+  avatarUrl?: string
+}>()
+
+const bioParts = computed(() => {
+  const name = props.fullName.trim()
+  if (!name || !props.bio.includes(name)) {
+    return [{ text: props.bio, isName: false }]
+  }
+
+  const index = props.bio.indexOf(name)
+  return [
+    { text: props.bio.slice(0, index), isName: false },
+    { text: name, isName: true },
+    { text: props.bio.slice(index + name.length), isName: false },
+  ]
+})
+</script>

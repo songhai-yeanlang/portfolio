@@ -1,56 +1,3 @@
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-import { portfolioData, type ProjectCategory, type ProjectItem } from '@/stores/portfolioData'
-import { useTheme } from '@/composables/useTheme'
-import { useAppRouter } from '@/routers'
-import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
-import BaseInput from '@/components/base/baseInput.vue'
-import BaseButton from '@/components/base/baseButton.vue'
-import ProjectCard from '@/components/portfolio/ProjectCard.vue'
-import ProjectDetailModal from '@/components/portfolio/ProjectDetailModal.vue'
-
-const { isDark, toggleTheme } = useTheme()
-const { navigateTo } = useAppRouter()
-
-const activeProject = ref<ProjectItem | null>(null)
-const selectedCategory = ref<'All' | ProjectCategory>('All')
-const searchQuery = ref('')
-
-const categories: Array<'All' | ProjectCategory> = [
-  'All',
-  'Full-Stack',
-  'Frontend',
-  'Backend & DevOps',
-]
-
-const filteredProjects = computed(() => {
-  const q = searchQuery.value.trim().toLowerCase()
-  return portfolioData.projects.filter((project) => {
-    const matchesCategory =
-      selectedCategory.value === 'All' || project.category === selectedCategory.value
-    if (!matchesCategory) return false
-    if (!q) return true
-
-    return (
-      project.title.toLowerCase().includes(q) ||
-      project.subtitle.toLowerCase().includes(q) ||
-      project.summary.toLowerCase().includes(q) ||
-      project.stack.some((tech) => tech.toLowerCase().includes(q))
-    )
-  })
-})
-
-function countByCategory(cat: 'All' | ProjectCategory) {
-  if (cat === 'All') return portfolioData.projects.length
-  return portfolioData.projects.filter((p) => p.category === cat).length
-}
-
-function resetFilters() {
-  selectedCategory.value = 'All'
-  searchQuery.value = ''
-}
-</script>
-
 <template>
   <PortfolioLayout
     :handle="portfolioData.handle"
@@ -172,3 +119,56 @@ function resetFilters() {
     <ProjectDetailModal :project="activeProject" @close="activeProject = null" />
   </PortfolioLayout>
 </template>
+
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { portfolioData, type ProjectCategory, type ProjectItem } from '@/stores/portfolioData'
+import { useTheme } from '@/composables/useTheme'
+import { useAppRouter } from '@/routers'
+import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
+import BaseInput from '@/components/base/baseInput.vue'
+import BaseButton from '@/components/base/baseButton.vue'
+import ProjectCard from '@/components/portfolio/ProjectCard.vue'
+import ProjectDetailModal from '@/components/portfolio/ProjectDetailModal.vue'
+
+const { isDark, toggleTheme } = useTheme()
+const { navigateTo } = useAppRouter()
+
+const activeProject = ref<ProjectItem | null>(null)
+const selectedCategory = ref<'All' | ProjectCategory>('All')
+const searchQuery = ref('')
+
+const categories: Array<'All' | ProjectCategory> = [
+  'All',
+  'Full-Stack',
+  'Frontend',
+  'Backend & DevOps',
+]
+
+const filteredProjects = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  return portfolioData.projects.filter((project) => {
+    const matchesCategory =
+      selectedCategory.value === 'All' || project.category === selectedCategory.value
+    if (!matchesCategory) return false
+    if (!q) return true
+
+    return (
+      project.title.toLowerCase().includes(q) ||
+      project.subtitle.toLowerCase().includes(q) ||
+      project.summary.toLowerCase().includes(q) ||
+      project.stack.some((tech) => tech.toLowerCase().includes(q))
+    )
+  })
+})
+
+function countByCategory(cat: 'All' | ProjectCategory) {
+  if (cat === 'All') return portfolioData.projects.length
+  return portfolioData.projects.filter((p) => p.category === cat).length
+}
+
+function resetFilters() {
+  selectedCategory.value = 'All'
+  searchQuery.value = ''
+}
+</script>

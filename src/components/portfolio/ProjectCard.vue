@@ -1,16 +1,3 @@
-<script setup lang="ts">
-import type { ProjectItem } from '@/stores/portfolioData'
-import ProjectImagePreview from './ProjectImagePreview.vue'
-
-defineProps<{
-  project: ProjectItem
-}>()
-
-const emit = defineEmits<{
-  select: [project: ProjectItem]
-}>()
-</script>
-
 <template>
   <button
     type="button"
@@ -72,3 +59,16 @@ const emit = defineEmits<{
     </div>
   </button>
 </template>
+
+<script setup lang="ts">
+import type { ProjectItem } from '@/stores/portfolioData'
+import ProjectImagePreview from './ProjectImagePreview.vue'
+
+defineProps<{
+  project: ProjectItem
+}>()
+
+const emit = defineEmits<{
+  select: [project: ProjectItem]
+}>()
+</script>

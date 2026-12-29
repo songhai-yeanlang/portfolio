@@ -1,18 +1,3 @@
-<script setup lang="ts">
-import TopHorizonBar from '@/components/portfolio/TopHorizonBar.vue'
-
-defineProps<{
-  handle?: string
-  githubUrl: string
-  telegramUrl: string
-  isDark: boolean
-}>()
-
-const emit = defineEmits<{
-  toggleTheme: []
-}>()
-</script>
-
 <template>
   <div
     class="min-h-screen bg-white text-zinc-900 transition-colors duration-200 motion-reduce:transition-none dark:bg-carbon dark:text-zinc-100"
@@ -31,3 +16,18 @@ const emit = defineEmits<{
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import TopHorizonBar from '@/components/portfolio/TopHorizonBar.vue'
+
+defineProps<{
+  handle?: string
+  githubUrl: string
+  telegramUrl: string
+  isDark: boolean
+}>()
+
+const emit = defineEmits<{
+  toggleTheme: []
+}>()
+</script>

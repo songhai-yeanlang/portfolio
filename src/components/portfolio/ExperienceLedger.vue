@@ -1,11 +1,3 @@
-<script setup lang="ts">
-import type { ExperienceItem } from '@/stores/portfolioData'
-
-defineProps<{
-  experience: ExperienceItem[]
-}>()
-</script>
-
 <template>
   <div>
     <!-- Central 1px Vertical Connector Stem from PROJECTS -->
@@ -54,3 +46,11 @@ defineProps<{
     </section>
   </div>
 </template>
+
+<script setup lang="ts">
+import type { ExperienceItem } from '@/stores/portfolioData'
+
+defineProps<{
+  experience: ExperienceItem[]
+}>()
+</script>

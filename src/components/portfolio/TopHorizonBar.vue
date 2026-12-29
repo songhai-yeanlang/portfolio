@@ -1,19 +1,3 @@
-<script setup lang="ts">
-import { useAppRouter } from '@/routers'
-
-defineProps<{
-  githubUrl: string
-  telegramUrl: string
-  isDark: boolean
-}>()
-
-const emit = defineEmits<{
-  toggleTheme: []
-}>()
-
-const { navigateTo } = useAppRouter()
-</script>
-
 <template>
   <header class="flex items-center select-none">
     <!-- Left: </> Developer Logo Badge -->
@@ -157,3 +141,19 @@ const { navigateTo } = useAppRouter()
     </div>
   </header>
 </template>
+
+<script setup lang="ts">
+import { useAppRouter } from '@/routers'
+
+defineProps<{
+  githubUrl: string
+  telegramUrl: string
+  isDark: boolean
+}>()
+
+const emit = defineEmits<{
+  toggleTheme: []
+}>()
+
+const { navigateTo } = useAppRouter()
+</script>

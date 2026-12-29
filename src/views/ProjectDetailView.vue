@@ -1,130 +1,3 @@
-<script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { portfolioData, type ProjectScreenshot } from '@/stores/portfolioData'
-import { useTheme } from '@/composables/useTheme'
-import { useAppRouter } from '@/routers'
-import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
-import BaseButton from '@/components/base/baseButton.vue'
-import ProjectImagePreview from '@/components/portfolio/ProjectImagePreview.vue'
-
-const { isDark, toggleTheme } = useTheme()
-const { currentProjectId, lastListRoute, navigateTo } = useAppRouter()
-
-const project = computed(() =>
-  portfolioData.projects.find((item) => item.id === currentProjectId.value) ?? null,
-)
-
-const normalizedScreenshots = computed<ProjectScreenshot[]>(() => {
-  if (!project.value?.screenshots?.length) return []
-  return project.value.screenshots
-    .map((entry) => (typeof entry === 'string' ? { image: entry } : entry))
-    .filter((entry) => Boolean(entry.image))
-})
-
-const resourceLinks = computed(() => {
-  const p = project.value
-  if (!p) return []
-
-  const items: Array<{
-    key: string
-    label: string
-    url: string
-    icon: 'globe' | 'frontend' | 'backend' | 'video' | 'repo'
-  }> = []
-
-  if (p.liveUrl) {
-    items.push({
-      key: 'live',
-      label: 'Live Website',
-      url: p.liveUrl,
-      icon: 'globe',
-    })
-  }
-
-  if (p.frontendRepoUrl) {
-    items.push({
-      key: 'frontend',
-      label: 'Frontend Source',
-      url: p.frontendRepoUrl,
-      icon: 'frontend',
-    })
-  }
-
-  if (p.backendRepoUrl) {
-    items.push({
-      key: 'backend',
-      label: 'Backend Source',
-      url: p.backendRepoUrl,
-      icon: 'backend',
-    })
-  } else if (!p.frontendRepoUrl && p.repoUrl) {
-    items.push({
-      key: 'repo',
-      label: 'Source Code',
-      url: p.repoUrl,
-      icon: 'repo',
-    })
-  }
-
-  if (p.demoVideoUrl) {
-    items.push({
-      key: 'video',
-      label: 'Video Demo',
-      url: p.demoVideoUrl,
-      icon: 'video',
-    })
-  }
-
-  return items
-})
-
-function toExternalHref(rawUrl: string) {
-  const trimmed = rawUrl.trim()
-  if (!trimmed) return '#'
-  if (/^(https?:\/\/|mailto:|tel:|\/)/i.test(trimmed)) return trimmed
-  return `https://${trimmed}`
-}
-
-// Lightbox viewer state for system screenshots
-const lightboxIndex = ref<number | null>(null)
-
-const activeScreenshot = computed(() => {
-  if (lightboxIndex.value === null) return null
-  return normalizedScreenshots.value[lightboxIndex.value] ?? null
-})
-
-function closeLightbox() {
-  lightboxIndex.value = null
-}
-
-function nextScreenshot() {
-  if (lightboxIndex.value === null || normalizedScreenshots.value.length <= 1) return
-  lightboxIndex.value = (lightboxIndex.value + 1) % normalizedScreenshots.value.length
-}
-
-function prevScreenshot() {
-  if (lightboxIndex.value === null || normalizedScreenshots.value.length <= 1) return
-  lightboxIndex.value =
-    (lightboxIndex.value - 1 + normalizedScreenshots.value.length) %
-    normalizedScreenshots.value.length
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (lightboxIndex.value === null) return
-  if (event.key === 'Escape') closeLightbox()
-  else if (event.key === 'ArrowRight') nextScreenshot()
-  else if (event.key === 'ArrowLeft') prevScreenshot()
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', onKeydown)
-})
-</script>
-
 <template>
   <PortfolioLayout :handle="portfolioData.handle" :github-url="portfolioData.githubUrl"
     :telegram-url="portfolioData.telegramUrl" :is-dark="isDark" @toggle-theme="toggleTheme">
@@ -251,7 +124,25 @@ onUnmounted(() => {
                 </svg>
 
                 <svg
-                  v-else-if="item.icon === 'frontend' || item.icon === 'repo'"
+                  v-else-if="item.icon === 'repo'"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 text-zinc-500 dark:text-zinc-400"
+                  aria-hidden="true"
+                >
+                  <path d="m7 8-4 4 4 4" />
+                  <path d="m17 8 4 4-4 4" />
+                  <path d="m14 4-4 16" />
+                </svg>
+
+                <svg
+                  v-else-if="item.icon === 'frontend'"
                   width="15"
                   height="15"
                   viewBox="0 0 24 24"
@@ -404,3 +295,132 @@ onUnmounted(() => {
     </Teleport>
   </PortfolioLayout>
 </template>
+
+<script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { portfolioData, type ProjectScreenshot } from '@/stores/portfolioData'
+import { useTheme } from '@/composables/useTheme'
+import { useAppRouter } from '@/routers'
+import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
+import BaseButton from '@/components/base/baseButton.vue'
+import ProjectImagePreview from '@/components/portfolio/ProjectImagePreview.vue'
+
+const { isDark, toggleTheme } = useTheme()
+const { currentProjectId, lastListRoute, navigateTo } = useAppRouter()
+
+const project = computed(() =>
+  portfolioData.projects.find((item) => item.id === currentProjectId.value) ?? null,
+)
+
+const normalizedScreenshots = computed<ProjectScreenshot[]>(() => {
+  if (!project.value?.screenshots?.length) return []
+  return project.value.screenshots
+    .map((entry) => (typeof entry === 'string' ? { image: entry } : entry))
+    .filter((entry) => Boolean(entry.image))
+})
+
+const resourceLinks = computed(() => {
+  const p = project.value
+  if (!p) return []
+
+  const items: Array<{
+    key: string
+    label: string
+    url: string
+    icon: 'globe' | 'frontend' | 'backend' | 'video' | 'repo'
+  }> = []
+
+  if (p.liveUrl?.trim()) {
+    items.push({
+      key: 'live',
+      label: 'Live Website',
+      url: p.liveUrl.trim(),
+      icon: 'globe',
+    })
+  }
+
+  if (p.repoUrl?.trim()) {
+    items.push({
+      key: 'repo',
+      label: 'Source Code',
+      url: p.repoUrl.trim(),
+      icon: 'repo',
+    })
+  }
+
+  if (p.frontendRepoUrl?.trim()) {
+    items.push({
+      key: 'frontend',
+      label: 'Frontend Source',
+      url: p.frontendRepoUrl.trim(),
+      icon: 'frontend',
+    })
+  }
+
+  if (p.backendRepoUrl?.trim()) {
+    items.push({
+      key: 'backend',
+      label: 'Backend Source',
+      url: p.backendRepoUrl.trim(),
+      icon: 'backend',
+    })
+  }
+
+  if (p.demoVideoUrl?.trim()) {
+    items.push({
+      key: 'video',
+      label: 'Video Demo',
+      url: p.demoVideoUrl.trim(),
+      icon: 'video',
+    })
+  }
+
+  return items
+})
+
+function toExternalHref(rawUrl: string) {
+  const trimmed = rawUrl.trim()
+  if (!trimmed) return '#'
+  if (/^(https?:\/\/|mailto:|tel:|\/)/i.test(trimmed)) return trimmed
+  return `https://${trimmed}`
+}
+
+// Lightbox viewer state for system screenshots
+const lightboxIndex = ref<number | null>(null)
+
+const activeScreenshot = computed(() => {
+  if (lightboxIndex.value === null) return null
+  return normalizedScreenshots.value[lightboxIndex.value] ?? null
+})
+
+function closeLightbox() {
+  lightboxIndex.value = null
+}
+
+function nextScreenshot() {
+  if (lightboxIndex.value === null || normalizedScreenshots.value.length <= 1) return
+  lightboxIndex.value = (lightboxIndex.value + 1) % normalizedScreenshots.value.length
+}
+
+function prevScreenshot() {
+  if (lightboxIndex.value === null || normalizedScreenshots.value.length <= 1) return
+  lightboxIndex.value =
+    (lightboxIndex.value - 1 + normalizedScreenshots.value.length) %
+    normalizedScreenshots.value.length
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (lightboxIndex.value === null) return
+  if (event.key === 'Escape') closeLightbox()
+  else if (event.key === 'ArrowRight') nextScreenshot()
+  else if (event.key === 'ArrowLeft') prevScreenshot()
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+})
+</script>

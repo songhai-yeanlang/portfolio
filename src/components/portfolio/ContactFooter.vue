@@ -1,29 +1,3 @@
-<script setup lang="ts">
-import { ref } from 'vue'
-
-const props = defineProps<{
-  email: string
-  githubUrl: string
-  telegramUrl: string
-}>()
-
-const copied = ref(false)
-let resetId: number | undefined
-
-async function copyEmail() {
-  try {
-    await navigator.clipboard.writeText(props.email)
-    copied.value = true
-    if (resetId !== undefined) window.clearTimeout(resetId)
-    resetId = window.setTimeout(() => {
-      copied.value = false
-    }, 2000)
-  } catch {
-    window.location.href = `mailto:${props.email}`
-  }
-}
-</script>
-
 <template>
   <div>
     <!-- Terminal Vertical Stem & Minimal Contact Bar -->
@@ -65,3 +39,29 @@ async function copyEmail() {
     </footer>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const props = defineProps<{
+  email: string
+  githubUrl: string
+  telegramUrl: string
+}>()
+
+const copied = ref(false)
+let resetId: number | undefined
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(props.email)
+    copied.value = true
+    if (resetId !== undefined) window.clearTimeout(resetId)
+    resetId = window.setTimeout(() => {
+      copied.value = false
+    }, 2000)
+  } catch {
+    window.location.href = `mailto:${props.email}`
+  }
+}
+</script>

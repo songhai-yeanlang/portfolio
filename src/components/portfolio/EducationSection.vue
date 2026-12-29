@@ -1,11 +1,3 @@
-<script setup lang="ts">
-import type { EducationItem } from '@/stores/portfolioData'
-
-defineProps<{
-  education: EducationItem[]
-}>()
-</script>
-
 <template>
   <div v-if="education.length > 0">
     <!-- Central 1px Vertical Connector Stem from EXPERIENCE -->
@@ -48,3 +40,11 @@ defineProps<{
     </section>
   </div>
 </template>
+
+<script setup lang="ts">
+import type { EducationItem } from '@/stores/portfolioData'
+
+defineProps<{
+  education: EducationItem[]
+}>()
+</script>

@@ -1,49 +1,3 @@
-<script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
-import type { ProjectItem } from '@/stores/portfolioData'
-import { useAppRouter } from '@/routers'
-import BaseButton from '@/components/base/baseButton.vue'
-import ProjectImagePreview from './ProjectImagePreview.vue'
-
-const props = defineProps<{
-  project: ProjectItem | null
-}>()
-
-const emit = defineEmits<{
-  close: []
-}>()
-
-const { openProjectDetail } = useAppRouter()
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
-    emit('close')
-  }
-}
-
-function goToDetail() {
-  if (!props.project) return
-  const id = props.project.id
-  emit('close')
-  openProjectDetail(id)
-}
-
-function toExternalHref(rawUrl: string) {
-  const trimmed = rawUrl.trim()
-  if (!trimmed) return '#'
-  if (/^(https?:\/\/|mailto:|tel:|\/)/i.test(trimmed)) return trimmed
-  return `https://${trimmed}`
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', onKeydown)
-})
-</script>
-
 <template>
   <Teleport to="body">
     <div
@@ -151,3 +105,49 @@ onUnmounted(() => {
     </div>
   </Teleport>
 </template>
+
+<script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
+import type { ProjectItem } from '@/stores/portfolioData'
+import { useAppRouter } from '@/routers'
+import BaseButton from '@/components/base/baseButton.vue'
+import ProjectImagePreview from './ProjectImagePreview.vue'
+
+const props = defineProps<{
+  project: ProjectItem | null
+}>()
+
+const emit = defineEmits<{
+  close: []
+}>()
+
+const { openProjectDetail } = useAppRouter()
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    emit('close')
+  }
+}
+
+function goToDetail() {
+  if (!props.project) return
+  const id = props.project.id
+  emit('close')
+  openProjectDetail(id)
+}
+
+function toExternalHref(rawUrl: string) {
+  const trimmed = rawUrl.trim()
+  if (!trimmed) return '#'
+  if (/^(https?:\/\/|mailto:|tel:|\/)/i.test(trimmed)) return trimmed
+  return `https://${trimmed}`
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+})
+</script>

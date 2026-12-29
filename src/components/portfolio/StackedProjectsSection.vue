@@ -1,36 +1,3 @@
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-import type { ProjectItem } from '@/stores/portfolioData'
-import BaseButton from '@/components/base/baseButton.vue'
-import ProjectCard from './ProjectCard.vue'
-
-const props = withDefaults(
-  defineProps<{
-    projects: ProjectItem[]
-    limit?: number
-  }>(),
-  {
-    limit: 6,
-  },
-)
-
-const emit = defineEmits<{
-  selectProject: [project: ProjectItem]
-  viewAll: []
-}>()
-
-const isHoveringArchive = ref(false)
-
-const displayedProjects = computed(() => {
-  const featured = props.projects.filter((p) => p.featured)
-  if (featured.length >= props.limit) {
-    return featured.slice(0, props.limit)
-  }
-  const rest = props.projects.filter((p) => !p.featured)
-  return [...featured, ...rest].slice(0, props.limit)
-})
-</script>
-
 <template>
   <section v-reveal="80" aria-labelledby="projects-heading" class="relative">
     <!-- 4 Receding Stacked Sheet Layers (Subtly fan upward when hovering "View all projects") -->
@@ -119,3 +86,36 @@ const displayedProjects = computed(() => {
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import type { ProjectItem } from '@/stores/portfolioData'
+import BaseButton from '@/components/base/baseButton.vue'
+import ProjectCard from './ProjectCard.vue'
+
+const props = withDefaults(
+  defineProps<{
+    projects: ProjectItem[]
+    limit?: number
+  }>(),
+  {
+    limit: 6,
+  },
+)
+
+const emit = defineEmits<{
+  selectProject: [project: ProjectItem]
+  viewAll: []
+}>()
+
+const isHoveringArchive = ref(false)
+
+const displayedProjects = computed(() => {
+  const featured = props.projects.filter((p) => p.featured)
+  if (featured.length >= props.limit) {
+    return featured.slice(0, props.limit)
+  }
+  const rest = props.projects.filter((p) => !p.featured)
+  return [...featured, ...rest].slice(0, props.limit)
+})
+</script>

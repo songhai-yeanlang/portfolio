@@ -1,22 +1,3 @@
-<script setup lang="ts">
-withDefaults(
-  defineProps<{
-    variant?: 'outline' | 'ghost' | 'solid'
-    type?: 'button' | 'submit' | 'reset'
-    href?: string
-    target?: string
-    ariaLabel?: string
-  }>(),
-  {
-    variant: 'outline',
-    type: 'button',
-    href: undefined,
-    target: undefined,
-    ariaLabel: undefined,
-  },
-)
-</script>
-
 <template>
   <component
     :is="href ? 'a' : 'button'"
@@ -38,3 +19,22 @@ withDefaults(
     <slot />
   </component>
 </template>
+
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    variant?: 'outline' | 'ghost' | 'solid'
+    type?: 'button' | 'submit' | 'reset'
+    href?: string
+    target?: string
+    ariaLabel?: string
+  }>(),
+  {
+    variant: 'outline',
+    type: 'button',
+    href: undefined,
+    target: undefined,
+    ariaLabel: undefined,
+  },
+)
+</script>
