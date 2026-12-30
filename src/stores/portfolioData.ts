@@ -19,6 +19,8 @@ export type ProjectCategory = 'Full-Stack' | 'Frontend' | 'Backend & DevOps'
 export type SkillIconName =
   | 'html5'
   | 'css3'
+  | 'bootstrap'
+  | 'tailwindcss'
   | 'javascript'
   | 'typescript'
   | 'vuejs'
@@ -115,7 +117,7 @@ export const portfolioData: PortfolioProfile = {
   handle: 'yeanlang',
   fullName: 'Songhai Yeanlang',
   avatarUrl: avatarPhoto,
-  bio: " I'm Songhai Yeanlang, a Junior Web Developer based in Phnom Penh who enjoys learning and building web applications that work across all devices. I'm also interested in designing mobile UIs that look and feel like native apps while continuously improving my skills through hands-on projects.",
+  bio: " I'm Songhai Yeanlang, a Junior Web Developer based in Phnom Penh. I enjoy learning and building web applications that are easy to use and work smoothly across different devices, including laptops and smartphones.",
   email: 'yeanlangofficial@gmail.com',
   githubUrl: 'https://github.com/songhai-yeanlang',
   telegramUrl: 'https://t.me/songhai_yeanlang',
@@ -126,6 +128,8 @@ export const portfolioData: PortfolioProfile = {
       items: [
         { name: 'HTML5', icon: 'html5' },
         { name: 'CSS3', icon: 'css3' },
+        { name: 'Bootstrap', icon: 'bootstrap' },
+        { name: 'Tailwind CSS', icon: 'tailwindcss' },
         { name: 'JavaScript', icon: 'javascript' },
         { name: 'TypeScript', icon: 'typescript' },
         { name: 'Vue.js', icon: 'vuejs' },

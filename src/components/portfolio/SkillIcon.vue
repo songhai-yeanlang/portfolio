@@ -32,6 +32,47 @@
     <path d="M15.1 11.5l-.4 4.2-2.7.8-2.7-.8-.2-1.8" />
   </svg>
 
+  <!-- Bootstrap -->
+  <svg
+    v-else-if="name === 'bootstrap'"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.65"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-colors duration-150 group-hover:text-[#7952B3] motion-reduce:transition-none dark:text-zinc-400 dark:group-hover:text-[#A67CE2]"
+    aria-hidden="true"
+  >
+    <path
+      d="M7 3.5h10a2.5 2.5 0 0 1 2.5 2.5v3.2c0 1.2.6 2.2 1.7 2.8-1.1.6-1.7 1.6-1.7 2.8V18a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18v-3.2c0-1.2-.6-2.2-1.7-2.8 1.1-.6 1.7-1.6 1.7-2.8V6A2.5 2.5 0 0 1 7 3.5Z"
+    />
+    <path d="M9 7.5v9" />
+    <path d="M9 7.5h3.2a2.25 2.25 0 0 1 0 4.5H9" />
+    <path d="M9 12h3.7a2.25 2.25 0 0 1 0 4.5H9" />
+  </svg>
+
+  <!-- Tailwind CSS -->
+  <svg
+    v-else-if="name === 'tailwindcss'"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.55"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-colors duration-150 group-hover:text-[#06B6D4] motion-reduce:transition-none dark:text-zinc-400 dark:group-hover:text-[#38BDF8]"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 4.5C9.3 4.5 7.7 6.2 7 9.5C8 7.8 9.2 7.2 10.5 7.6C11.3 7.9 11.8 8.6 12.4 9.3C13.4 10.6 14.5 12 17 12C19.7 12 21.3 10.3 22 7C21 8.7 19.8 9.3 18.5 8.9C17.7 8.6 17.2 7.9 16.6 7.2C15.6 5.9 14.5 4.5 12 4.5Z"
+    />
+    <path
+      d="M12 4.5C9.3 4.5 7.7 6.2 7 9.5C8 7.8 9.2 7.2 10.5 7.6C11.3 7.9 11.8 8.6 12.4 9.3C13.4 10.6 14.5 12 17 12C19.7 12 21.3 10.3 22 7C21 8.7 19.8 9.3 18.5 8.9C17.7 8.6 17.2 7.9 16.6 7.2C15.6 5.9 14.5 4.5 12 4.5Z"
+      transform="translate(-5 7.5)"
+    />
+  </svg>
+
   <!-- JavaScript -->
   <svg
     v-else-if="name === 'javascript'"
