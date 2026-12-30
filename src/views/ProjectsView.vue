@@ -12,10 +12,9 @@
       class="mt-8 mb-7 flex flex-col justify-between gap-4 sm:mt-10 sm:flex-row sm:items-end"
     >
       <div>
-        <button
-          type="button"
+        <RouterLink
+          :to="{ name: 'home' }"
           class="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 dark:focus-visible:outline-zinc-100"
-          @click="navigateTo('home')"
         >
           <svg
             width="14"
@@ -32,7 +31,7 @@
             <path d="m12 19-7-7 7-7" />
           </svg>
           <span>Back to homepage</span>
-        </button>
+        </RouterLink>
 
         <h1 class="mt-3 text-xl font-semibold tracking-[-0.015em] text-zinc-900 dark:text-zinc-100">
           All Projects
@@ -122,9 +121,9 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { portfolioData, type ProjectCategory, type ProjectItem } from '@/stores/portfolioData'
 import { useTheme } from '@/composables/useTheme'
-import { useAppRouter } from '@/routers'
 import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
 import BaseInput from '@/components/base/baseInput.vue'
 import BaseButton from '@/components/base/baseButton.vue'
@@ -132,7 +131,6 @@ import ProjectCard from '@/components/portfolio/ProjectCard.vue'
 import ProjectDetailModal from '@/components/portfolio/ProjectDetailModal.vue'
 
 const { isDark, toggleTheme } = useTheme()
-const { navigateTo } = useAppRouter()
 
 const activeProject = ref<ProjectItem | null>(null)
 const selectedCategory = ref<'All' | ProjectCategory>('All')

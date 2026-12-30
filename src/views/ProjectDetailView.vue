@@ -10,7 +10,7 @@
       <p class="mt-1 mb-5 text-xs text-zinc-500 dark:text-zinc-400">
         This project link may have moved or been renamed.
       </p>
-      <BaseButton variant="outline" @click="navigateTo('home')">
+      <BaseButton variant="outline" @click="router.push({ name: 'home' })">
         Back to homepage
       </BaseButton>
     </div>
@@ -19,9 +19,8 @@
     <div v-else class="mt-8 sm:mt-10">
       <!-- Top Back Bar & Metadata -->
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <button type="button"
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 dark:focus-visible:outline-zinc-100"
-          @click="navigateTo(lastListRoute)">
+        <RouterLink :to="{ name: lastListRoute }"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 dark:focus-visible:outline-zinc-100">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5" />
@@ -30,7 +29,7 @@
           <span>
             {{ lastListRoute === 'projects' ? 'Back to all projects' : 'Back to homepage' }}
           </span>
-        </button>
+        </RouterLink>
 
         <div class="flex items-center gap-2.5 text-xs text-zinc-500 dark:text-zinc-400">
           <span
@@ -297,16 +296,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { portfolioData, type ProjectScreenshot } from '@/stores/portfolioData'
 import { useTheme } from '@/composables/useTheme'
-import { useAppRouter } from '@/routers'
+import { lastListRoute } from '@/routers'
 import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
 import BaseButton from '@/components/base/baseButton.vue'
 import ProjectImagePreview from '@/components/portfolio/ProjectImagePreview.vue'
 
 const { isDark, toggleTheme } = useTheme()
-const { currentProjectId, lastListRoute, navigateTo } = useAppRouter()
+const route = useRoute()
+const router = useRouter()
+
+const currentProjectId = computed(() =>
+  Array.isArray(route.params.id) ? route.params.id[0] : route.params.id,
+)
 
 const project = computed(() =>
   portfolioData.projects.find((item) => item.id === currentProjectId.value) ?? null,
@@ -387,6 +392,10 @@ function toExternalHref(rawUrl: string) {
 
 // Lightbox viewer state for system screenshots
 const lightboxIndex = ref<number | null>(null)
+
+watch(currentProjectId, () => {
+  lightboxIndex.value = null
+})
 
 const activeScreenshot = computed(() => {
   if (lightboxIndex.value === null) return null

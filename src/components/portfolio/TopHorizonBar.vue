@@ -1,13 +1,12 @@
 <template>
   <header class="flex items-center select-none">
     <!-- Left: </> Developer Logo Badge -->
-    <a
+    <RouterLink
       v-reveal="0"
-      href="#/"
+      :to="{ name: 'home' }"
       aria-label="Home"
       title="Home"
       class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200/90 bg-zinc-50/70 text-zinc-800 transition-colors duration-150 hover:border-zinc-300 hover:bg-white hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 motion-reduce:transition-none dark:border-carbon-line dark:bg-carbon-window dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-carbon dark:hover:text-white dark:focus-visible:outline-zinc-100"
-      @click.prevent="navigateTo('home')"
     >
       <svg
         width="17"
@@ -24,7 +23,7 @@
         <path d="m17 8 4 4-4 4" />
         <path d="m14 4-4 16" />
       </svg>
-    </a>
+    </RouterLink>
 
     <!-- Middle: Connecting Horizontal Line -->
     <div
@@ -143,7 +142,7 @@
 </template>
 
 <script setup lang="ts">
-import { useAppRouter } from '@/routers'
+import { RouterLink } from 'vue-router'
 
 defineProps<{
   githubUrl: string
@@ -154,6 +153,4 @@ defineProps<{
 const emit = defineEmits<{
   toggleTheme: []
 }>()
-
-const { navigateTo } = useAppRouter()
 </script>

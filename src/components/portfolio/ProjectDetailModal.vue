@@ -108,8 +108,8 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import type { ProjectItem } from '@/stores/portfolioData'
-import { useAppRouter } from '@/routers'
 import BaseButton from '@/components/base/baseButton.vue'
 import ProjectImagePreview from './ProjectImagePreview.vue'
 
@@ -121,7 +121,7 @@ const emit = defineEmits<{
   close: []
 }>()
 
-const { openProjectDetail } = useAppRouter()
+const router = useRouter()
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
@@ -133,7 +133,7 @@ function goToDetail() {
   if (!props.project) return
   const id = props.project.id
   emit('close')
-  openProjectDetail(id)
+  router.push({ name: 'project-detail', params: { id } })
 }
 
 function toExternalHref(rawUrl: string) {

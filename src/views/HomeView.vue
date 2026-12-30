@@ -18,7 +18,7 @@
       :projects="portfolioData.projects"
       :limit="6"
       @select-project="activeProject = $event"
-      @view-all="navigateTo('projects')"
+      @view-all="router.push({ name: 'projects' })"
     />
 
     <ExperienceLedger :experience="portfolioData.experience" />
@@ -41,7 +41,7 @@
 import { ref } from 'vue'
 import { portfolioData, type ProjectItem } from '@/stores/portfolioData'
 import { useTheme } from '@/composables/useTheme'
-import { useAppRouter } from '@/routers'
+import { useRouter } from 'vue-router'
 import PortfolioLayout from '@/layouts/PortfolioLayout.vue'
 import BioIntro from '@/components/portfolio/BioIntro.vue'
 import SkillsSection from '@/components/portfolio/SkillsSection.vue'
@@ -53,6 +53,6 @@ import ContactFooter from '@/components/portfolio/ContactFooter.vue'
 import ProjectDetailModal from '@/components/portfolio/ProjectDetailModal.vue'
 
 const { isDark, toggleTheme } = useTheme()
-const { navigateTo } = useAppRouter()
+const router = useRouter()
 const activeProject = ref<ProjectItem | null>(null)
 </script>

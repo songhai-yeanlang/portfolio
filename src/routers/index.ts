@@ -1,75 +1,57 @@
 import { ref } from 'vue'
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '@/views/HomeView.vue'
+import ProjectsView from '@/views/ProjectsView.vue'
+import ProjectDetailView from '@/views/ProjectDetailView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 
-export type RouteName = 'home' | 'projects' | 'project-detail'
+export const lastListRoute = ref<'home' | 'projects'>('home')
 
-function parseHash(): { name: RouteName; projectId: string | null } {
-  if (typeof window === 'undefined') {
-    return { name: 'home', projectId: null }
-  }
-
-  const hash = window.location.hash || '#/'
-  if (hash.startsWith('#/projects/')) {
-    const rawId = hash.slice('#/projects/'.length).trim()
-    if (rawId) {
-      return { name: 'project-detail', projectId: decodeURIComponent(rawId) }
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: HomeView,
+    },
+    {
+      path: '/projects',
+      name: 'projects',
+      component: ProjectsView,
+    },
+    {
+      path: '/projects/:id',
+      name: 'project-detail',
+      component: ProjectDetailView,
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: NotFoundView,
+    },
+  ],
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
     }
-  }
-
-  if (hash === '#/projects') {
-    return { name: 'projects', projectId: null }
-  }
-
-  return { name: 'home', projectId: null }
-}
-
-const initial = parseHash()
-const currentRoute = ref<RouteName>(initial.name)
-const currentProjectId = ref<string | null>(initial.projectId)
-const lastListRoute = ref<'home' | 'projects'>('home')
-
-if (typeof window !== 'undefined') {
-  window.addEventListener('hashchange', () => {
-    const parsed = parseHash()
-    if (currentRoute.value === 'home' || currentRoute.value === 'projects') {
-      lastListRoute.value = currentRoute.value
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
     }
-    currentRoute.value = parsed.name
-    currentProjectId.value = parsed.projectId
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  })
-}
+    return { top: 0 }
+  },
+})
 
-export function useAppRouter() {
-  function navigateTo(route: 'home' | 'projects') {
-    const targetHash = route === 'projects' ? '#/projects' : '#/'
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash
-    } else {
-      currentRoute.value = route
-      currentProjectId.value = null
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-    }
+router.beforeEach((to, from) => {
+  if (to.path === '/' && to.hash.startsWith('#/')) {
+    return to.hash.slice(1)
   }
 
-  function openProjectDetail(projectId: string) {
-    if (currentRoute.value === 'home' || currentRoute.value === 'projects') {
-      lastListRoute.value = currentRoute.value
-    }
-    const targetHash = `#/projects/${encodeURIComponent(projectId)}`
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash
-    } else {
-      currentRoute.value = 'project-detail'
-      currentProjectId.value = projectId
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-    }
+  if (from.name === 'home' || from.name === 'projects') {
+    lastListRoute.value = from.name
   }
 
-  return {
-    currentRoute,
-    currentProjectId,
-    lastListRoute,
-    navigateTo,
-    openProjectDetail,
-  }
-}
+  return true
+})
+
+export default router
